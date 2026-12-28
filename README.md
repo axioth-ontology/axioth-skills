@@ -1,6 +1,6 @@
 # Axioth Skills
 
-Turn business decisions into questions an ontology should answer. [cq-elicitation](skills/cq-elicitation/SKILL.md) helps an agent extract candidate rules, surface policy disagreements, write SPARQL and test answers against RDF.
+Turn research objectives into testable competency questions for ontology design and evaluation. [cq-elicitation](skills/cq-elicitation/SKILL.md) helps an agent extract candidate rules, surface policy disagreements, write SPARQL and test answers against RDF.
 
 A reviewer needs to know whether to request missing submissions before closing a statement. A zero submission and a missing submission can produce the same total. The skill asks which records are missing and returns the affected keys and supporting evidence.
 
