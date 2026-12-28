@@ -1,0 +1,17 @@
+- id: R-01
+  origin: hypothesis
+  sources: [Synthetic lab policy §1 says access ends on the expiry date]
+  decision: Admit a visitor
+  condition: Valid badge at the gate
+  consequence: Admit through the last calendar day under one reading
+  time: Local date at entry
+  precedence: End-of-day versus start-of-day unresolved
+  exception: Revoked badge
+  authority: Lab manager to confirm
+  status: open
+  boundary: {fixed: Same valid badge and inclusive reading, changed: Entry moves one day past expiry, before: Admit, after: Deny}
+  alternatives: [Admit on expiry day, Deny on expiry day]
+  impact: Access decision reverses
+  priority: P0
+  cqs: [CQ-01]
+  expert_question: Can a visitor enter at noon on the expiry date?

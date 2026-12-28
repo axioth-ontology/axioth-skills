@@ -1,0 +1,27 @@
+id: CQ-01
+title: null
+question: null
+role: null
+scenario: null
+origin: explicit
+sources: []
+reason: null
+assumptions: []
+answer: null
+concepts: []
+relations: []
+data: unknown
+model: unknown
+mapping: draft
+syntax: unchecked
+execution: not_run
+verification: unverified
+# expected: {var: result, values: ["A|10"]}
+# scripts/build.py --review에서 검사하는 업무 검토 항목
+purpose: decision
+action: null
+exception: null
+support: unknown
+target: null
+evidence: []
+# metric이면 parent에 보조할 decision ID를 쓴다.

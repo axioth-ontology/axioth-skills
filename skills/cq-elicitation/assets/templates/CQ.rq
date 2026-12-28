@@ -1,0 +1,5 @@
+# 대상별 관측 건수는 얼마인가?
+PREFIX draft: <https://example.org/draft/>
+SELECT ?subject (COUNT(DISTINCT ?event) AS ?count)
+WHERE { ?event draft:subject ?subject }
+GROUP BY ?subject

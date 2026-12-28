@@ -1,0 +1,6 @@
+purpose: null
+scenarios:
+  - {role: null, event: null, decision: null, action: null}
+boundary: null
+excluded: []
+sources: []

@@ -1,0 +1,16 @@
+@prefix m: <https://example.org/music/> .
+m:A a m:Statement ; m:due m:A01, m:A02 ; m:monthly 100 ; m:fee 10 .
+m:B a m:Statement ; m:due m:B01, m:B02 ; m:monthly 90 .
+m:C a m:Statement ; m:due m:C01, m:C02 ; m:monthly 80 .
+m:D a m:Statement ; m:due m:D01, m:D02 .
+m:E a m:Statement ; m:due m:E01, m:E02 ; m:monthly 0 .
+m:A01 a m:Day ; m:amount 40 .
+m:A02 a m:Day ; m:amount 60 .
+m:B01 a m:Day ; m:amount 50 .
+m:B02 a m:Day ; m:amount 50 .
+m:C01 a m:Day ; m:amount 80 .
+m:C02 a m:Day .
+m:D01 a m:Day ; m:amount 10 .
+m:D02 a m:Day ; m:amount 20 .
+m:E01 a m:Day ; m:amount 0 .
+m:E02 a m:Day ; m:amount 0 .

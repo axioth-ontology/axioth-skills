@@ -1,0 +1,21 @@
+- id: R-01
+  origin: hypothesis
+  sources: []
+  decision: null
+  condition: null
+  consequence: null
+  time: null
+  precedence: null
+  exception: null
+  authority: null
+  status: open
+  boundary:
+    fixed: null
+    changed: null
+    before: null
+    after: null
+  alternatives: []
+  impact: null
+  priority: P0
+  cqs: []
+  expert_question: null

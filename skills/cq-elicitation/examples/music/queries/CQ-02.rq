@@ -1,0 +1,7 @@
+# 어떤 일자 또는 월 명세가 누락됐는가?
+PREFIX m: <https://example.org/music/>
+SELECT ?reason (STRAFTER(STR(?item), "music/") AS ?result) WHERE {
+  { ?s a m:Statement ; m:due ?item . FILTER NOT EXISTS { ?item m:amount ?value } BIND("day" AS ?reason) }
+  UNION
+  { ?item a m:Statement . FILTER NOT EXISTS { ?item m:monthly ?value } BIND("month" AS ?reason) }
+}

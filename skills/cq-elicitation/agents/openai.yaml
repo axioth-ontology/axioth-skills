@@ -1,0 +1,4 @@
+interface:
+  display_name: "CQ Elicitation"
+  short_description: "Derive ontology questions and test SPARQL against RDF"
+  default_prompt: "Use $cq-elicitation to derive testable questions from my business brief and flag decisions for expert review."

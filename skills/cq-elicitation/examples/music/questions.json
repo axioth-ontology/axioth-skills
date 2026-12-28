@@ -1,0 +1,46 @@
+[
+  {
+    "id": "CQ-01",
+    "title": "월 대조",
+    "question": "음원별 일별 총액 합계와 월 명세가 같은가?",
+    "expected": {
+      "var": "result",
+      "values": [
+        "A|match",
+        "B|mismatch",
+        "C|missing",
+        "D|missing",
+        "E|match"
+      ]
+    },
+    "file": "CQ-01.rq",
+    "implemented": false
+  },
+  {
+    "id": "CQ-02",
+    "title": "결측 위치",
+    "question": "재요청할 일자 또는 월 명세 키는 무엇인가?",
+    "expected": {
+      "var": "result",
+      "values": [
+        "C02",
+        "D"
+      ]
+    },
+    "file": "CQ-02.rq",
+    "implemented": false
+  },
+  {
+    "id": "CQ-03",
+    "title": "추가 차감 가설",
+    "question": "수수료가 명시된 음원에서 월 명세액에 추가 차감을 적용하면 얼마인가?",
+    "expected": {
+      "var": "net",
+      "values": [
+        "90"
+      ]
+    },
+    "file": "CQ-03.rq",
+    "implemented": false
+  }
+]

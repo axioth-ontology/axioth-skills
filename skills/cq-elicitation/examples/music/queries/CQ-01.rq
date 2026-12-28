@@ -1,0 +1,13 @@
+# 일별 총액 합계와 월 명세가 같은가?
+PREFIX m: <https://example.org/music/>
+SELECT ?s ?total ?monthly ?status (CONCAT(STRAFTER(STR(?s), "music/"), "|", ?status) AS ?result)
+WHERE {
+  { SELECT ?s (SUM(COALESCE(?amount, 0)) AS ?total) (COUNT(?day) AS ?due) (COUNT(?amount) AS ?received)
+    WHERE {
+      ?s a m:Statement ; m:due ?day .
+      OPTIONAL { ?day m:amount ?amount }
+    } GROUP BY ?s }
+  OPTIONAL { ?s m:monthly ?monthly }
+  BIND(IF(?received < ?due || !BOUND(?monthly), "missing",
+          IF(?total = ?monthly, "match", "mismatch")) AS ?status)
+}
