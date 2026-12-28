@@ -6,38 +6,74 @@ A reviewer needs to know whether to request missing submissions before closing a
 
 ## Install and invoke
 
-In a fresh directory, clone this repository and copy the complete skill folder. Choose the command for your agent. For an existing project, use its project directory as the destination and check for a previous installation first.
+Run this command from the root of the project where you want to use the skill.
 
+~~~sh
+npx skills add axioth-ontology/axioth-skills
 ~~~
-git clone https://github.com/axioth-ontology/axioth-skills.git
-cd axioth-skills
+
+The installer fetches the skill from GitHub. You need Git, network access and Node.js with npm and npx. We tested Skills CLI 1.12.2 with Node.js 24.14.1 and npx 11.11.0. That CLI version requires Node.js 22.20.0 or later.
+
+The default command can detect the current agent. In our Codex session it installed the skill in `.agents/skills/cq-elicitation/` without prompting for an agent. To choose a specific client, run **one** of the following commands instead.
+
+~~~sh
+# Claude Code
+npx skills add axioth-ontology/axioth-skills --skill cq-elicitation -a claude-code
+
 # Codex
-mkdir -p .agents/skills
-cp -R skills/cq-elicitation .agents/skills/
+npx skills add axioth-ontology/axioth-skills --skill cq-elicitation -a codex
+~~~
+
+These commands use project scope. Keep that scope if prompted. Check for an existing installation before replacing files. In fresh projects the installer created `skills-lock.json` at the project root and copied the skill to the paths below.
+
+### Try the installed skill
+
+Start a new session in the same project with your chosen client signed in. The example files come with the skill. You can run this exercise without a separate checkout of this repository.
+
+**Claude Code** · `.claude/skills/cq-elicitation/SKILL.md`
+
+~~~text
+/cq-elicitation Read the installed skill's examples/music/brief.md and examples/music/data.ttl. Write one CQ about missing daily or monthly amounts, predict the missing keys and return a SPARQL SELECT query. Treat submitted zeros as present.
+~~~
+
+**Codex** · `.agents/skills/cq-elicitation/SKILL.md`
+
+~~~text
+$cq-elicitation Read the installed skill's examples/music/brief.md and examples/music/data.ttl. Write one CQ about missing daily or monthly amounts, predict the missing keys and return a SPARQL SELECT query. Treat submitted zeros as present.
+~~~
+
+With Claude Code 2.1.357 and Codex CLI 0.178.0, both generated queries returned `C02` (daily amount) and `D` (monthly amount) when run separately against the bundled RDF in Oxigraph. Track E has submitted zeros and stays out of the results. The [worked example](#how-cq-elicitation-generates-questions) explains why this distinction matters.
+
+The skill writes in English by default. You can request another language. Keep private inputs and generated work outside public repositories.
+
+### Manual installation
+
+If you prefer to skip npx, run these commands in a Unix shell at your project root. Copy the entire skill folder using the pair of commands for your client, then start a new session as above.
+
+~~~sh
+git clone --depth 1 https://github.com/axioth-ontology/axioth-skills.git
+
 # Claude Code
 mkdir -p .claude/skills
-cp -R skills/cq-elicitation .claude/skills/
-~~~
+cp -R axioth-skills/skills/cq-elicitation .claude/skills/
 
-Start a new session in that project. For Codex, try this prompt.
-
+# Codex
+mkdir -p .agents/skills
+cp -R axioth-skills/skills/cq-elicitation .agents/skills/
 ~~~
-$cq-elicitation Read skills/cq-elicitation/examples/music/brief.md.
-Identify decisions and competing rules before inspecting the RDF.
-Write English questions, expert review and local SPARQL to a new output directory.
-~~~
-
-For Claude Code, use `/cq-elicitation` followed by the same request. The skill writes in English by default. You can request another language. Keep private inputs and generated work outside public repositories.
 
 ## Quick start
 
-Use Python 3.10+ and PyYAML 6. The agent authors the YAML and queries. The Python tool renders and checks them. From the repository root, reproduce the synthetic example without an agent.
+The agent can draft questions and queries without Python. The structured build and review checks require Python 3.10+ and PyYAML 6. To reproduce the example without an agent, start at your project root and choose the skill directory you installed.
 
 ~~~
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install 'PyYAML>=6,<7'
-cd skills/cq-elicitation
+# Choose one directory
+cd .claude/skills/cq-elicitation  # Claude Code
+# cd .agents/skills/cq-elicitation  # Codex
+# cd skills/cq-elicitation  # Inside an Axioth Skills source checkout
 python scripts/build.py examples/music --review --check
 python scripts/test_review.py
 ~~~
