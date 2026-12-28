@@ -30,6 +30,24 @@ These commands use project scope. Keep that scope if prompted. Check for an exis
 
 Start a new session in the same project with your chosen client signed in. The example files come with the skill. You can run this exercise without a separate checkout of this repository.
 
+#### Start with examples
+
+In Claude Code, type `/cq-` and press Tab on `/cq-elicitation`. The completed command shows the hint `[request or 1-5] (empty for examples)` in Claude Code 2.1.357. Press Enter without a request to see five starting points.
+
+1. **Current project** — Read this project's README and propose CQs for its main decisions.
+2. **New domain** — Explore library lending and identify the questions a librarian needs answered.
+3. **Business documents** — Read a settlement brief and derive CQs with source references.
+4. **Rules and exceptions** — Find renewal rules and test what changes on the expiry date.
+5. **Existing ontology** — Check which CQs an OWL model and its RDF data can answer.
+
+The skill waits for your reply before inspecting the project or creating files. Reply with a number, add details such as `3 Use ./brief.md`, or describe your own task. If an essential input is missing, the skill asks for it. In Codex CLI 0.178.0, typing `$cq-` shows the skill name and description. Select **CQ Elicitation** and submit `$cq-elicitation` for the same menu. Codex does not display the Claude Code argument hint in this version.
+
+The menu follows your explicit language request, then the recent conversation, then the client's response language setting. A Korean conversation or Korean setting gives Korean examples. With no language cue, the menu defaults to English. The autocomplete hint itself is fixed in English.
+
+#### Start with a request
+
+Include a request with the command to skip the menu. If the client selects the skill from a natural-language request, it also proceeds directly.
+
 **Claude Code** · `.claude/skills/cq-elicitation/SKILL.md`
 
 ~~~text
@@ -44,7 +62,7 @@ $cq-elicitation Read the installed skill's examples/music/brief.md and examples/
 
 With Claude Code 2.1.357 and Codex CLI 0.178.0, both generated queries returned `C02` (daily amount) and `D` (monthly amount) when run separately against the bundled RDF in Oxigraph. Track E has submitted zeros and stays out of the results. The [worked example](#how-cq-elicitation-generates-questions) explains why this distinction matters.
 
-The skill writes in English by default. You can request another language. Keep private inputs and generated work outside public repositories.
+Keep private inputs and generated work outside public repositories.
 
 ### Manual installation
 
