@@ -1,72 +1,75 @@
 # Axioth Skills
 
-Turn research objectives into testable competency questions for ontology design and evaluation. [cq-elicitation](skills/cq-elicitation/SKILL.md) helps an agent extract candidate rules, surface policy disagreements, write SPARQL and test answers against RDF.
+Turn research objectives into testable competency questions for ontology design and evaluation. [cq-elicitation](skills/cq-elicitation/SKILL.md) helps you trace questions to sources, identify competing rules and test SPARQL answers against RDF.
 
-A reviewer needs to know whether to request missing submissions before closing a statement. A zero submission and a missing submission can produce the same total. The skill asks which records are missing and returns the affected keys and supporting evidence. [Follow the example from brief to tested query](#how-cq-elicitation-generates-questions).
+[Install](#install-and-invoke) · [Try it](#try-the-installed-skill) · [Update](#update-skills) · [How it works](#how-cq-elicitation-generates-questions) · [Run checks](#quick-start)
 
 ## Install and invoke
 
-Run this command from the root of the project where you want to use the skill.
+From your project root, run the following command with Git, network access and Node.js with npm and npx.
 
 ~~~sh
 npx skills add axioth-ontology/axioth-skills
 ~~~
 
-The installer fetches the skill from GitHub. You need Git, network access and Node.js with npm and npx. We tested Skills CLI 1.12.2 with Node.js 24.14.1 and npx 11.11.0. That CLI version requires Node.js 22.20.0 or later.
-
-The default command can detect the current agent. In our Codex session it installed the skill in `.agents/skills/cq-elicitation/` without prompting for an agent. To choose a specific client, run **one** of the following commands instead.
+The installer can detect your agent. To select a client explicitly, use one of these project installs instead.
 
 ~~~sh
 # Claude Code
-npx skills add axioth-ontology/axioth-skills --skill cq-elicitation -a claude-code
+npx skills add axioth-ontology/axioth-skills --skill cq-elicitation -a claude-code -p
 
 # Codex
-npx skills add axioth-ontology/axioth-skills --skill cq-elicitation -a codex
+npx skills add axioth-ontology/axioth-skills --skill cq-elicitation -a codex -p
 ~~~
 
-These commands use project scope. Keep that scope if prompted. Check for an existing installation before replacing files. In fresh projects the installer created `skills-lock.json` at the project root and copied the skill to the paths below.
+Project installs record the source in `skills-lock.json`. Use `-g` instead of `-p` for a user-wide install. We tested [Skills CLI](https://github.com/vercel-labs/skills) 1.12.2 with Node.js 24.14.1 and npx 11.11.0. This CLI version requires Node.js 22.20.0 or later.
 
 ### Try the installed skill
 
-Start a new session in the same project with your chosen client signed in. The example files come with the skill. You can run this exercise without a separate checkout of this repository.
+Start a new session in the same project. Choose the command for your client.
+
+| Client | Show examples | Start a task immediately |
+| --- | --- | --- |
+| Claude Code | `/cq-elicitation` | `/cq-elicitation Derive CQs from ./brief.md and cite each source.` |
+| Codex | `$cq-elicitation` | `$cq-elicitation Derive CQs from ./brief.md and cite each source.` |
 
 #### Start with examples
 
-In Claude Code, type `/cq-` and press Tab on `/cq-elicitation`. The completed command shows the hint `[request or 1-5] (empty for examples)` in Claude Code 2.1.357. Press Enter without a request to see five starting points.
+Submit the command alone. The skill waits for a number or free text before inspecting files or creating output. Try `3 Use ./brief.md` or choose a starting point.
 
-1. **Current project** — Read this project's README and propose CQs for its main decisions.
-2. **New domain** — Explore library lending and identify the questions a librarian needs answered.
-3. **Business documents** — Read a settlement brief and derive CQs with source references.
-4. **Rules and exceptions** — Find renewal rules and test what changes on the expiry date.
-5. **Existing ontology** — Check which CQs an OWL model and its RDF data can answer.
+1. **Current project** — Identify decisions in the project README.
+2. **New domain** — Explore questions a librarian needs answered about lending.
+3. **Business documents** — Derive CQs from a settlement brief with source references.
+4. **Rules and exceptions** — Test what changes on a renewal deadline.
+5. **Existing ontology** — Check which CQs an OWL model and RDF data can answer.
 
-The skill waits for your reply before inspecting the project or creating files. Reply with a number, add details such as `3 Use ./brief.md`, or describe your own task. If an essential input is missing, the skill asks for it. In Codex CLI 0.178.0, typing `$cq-` shows the skill name and description. Select **CQ Elicitation** and submit `$cq-elicitation` for the same menu. Codex does not display the Claude Code argument hint in this version.
-
-The menu follows your explicit language request, then the recent conversation, then the client's response language setting. A Korean conversation or Korean setting gives Korean examples. With no language cue, the menu defaults to English. The autocomplete hint itself is fixed in English.
+The menu uses your language request, recent conversation or client language setting, in that order. It defaults to English. Claude Code 2.1.357 shows an English argument hint after typing `/cq-` and completing with Tab. Codex CLI 0.178.0 shows the skill name and description for `$cq-`.
 
 #### Start with a request
 
-Include a request with the command to skip the menu. If the client selects the skill from a natural-language request, it also proceeds directly.
+Append a request to either command to skip the menu. Natural-language requests also skip it when the client selects the skill. Try this request with the bundled example, which needs no separate checkout.
 
-**Claude Code** · `.claude/skills/cq-elicitation/SKILL.md`
+> Read the installed skill's examples/music/brief.md and examples/music/data.ttl. Write one CQ about missing daily or monthly amounts, predict the missing keys and return a SPARQL SELECT query. Treat submitted zeros as present.
 
-~~~text
-/cq-elicitation Read the installed skill's examples/music/brief.md and examples/music/data.ttl. Write one CQ about missing daily or monthly amounts, predict the missing keys and return a SPARQL SELECT query. Treat submitted zeros as present.
-~~~
-
-**Codex** · `.agents/skills/cq-elicitation/SKILL.md`
-
-~~~text
-$cq-elicitation Read the installed skill's examples/music/brief.md and examples/music/data.ttl. Write one CQ about missing daily or monthly amounts, predict the missing keys and return a SPARQL SELECT query. Treat submitted zeros as present.
-~~~
-
-With Claude Code 2.1.357 and Codex CLI 0.178.0, both generated queries returned `C02` (daily amount) and `D` (monthly amount) when run separately against the bundled RDF in Oxigraph. Track E has submitted zeros and stays out of the results. The [worked example](#how-cq-elicitation-generates-questions) explains why this distinction matters.
+Queries from both clients returned `C02` (daily) and `D` (monthly) in Oxigraph. Track E submitted zeros and stays out of the results. [See how the example works](#how-cq-elicitation-generates-questions).
 
 Keep private inputs and generated work outside public repositories.
 
+## Update skills
+
+For a CLI installation, run `npx skills check` to see available updates and local changes without installing anything. From the project root, choose the scope that matches your installation.
+
+| Action | Current project (`-p`) | User-wide install (`-g`) |
+| --- | --- | --- |
+| Check only | `npx skills check -p` | `npx skills check -g` |
+| Update only this skill | `npx skills update cq-elicitation -p` | `npx skills update cq-elicitation -g` |
+| Update every tracked skill in scope | `npx skills update -p` | `npx skills update -g` |
+
+Save any local edits before updating. For a [manual installation](#manual-installation), run `git -C axioth-skills pull --ff-only`, move the old skill folder outside the client's skills directory and repeat the copy step below. Start a fresh session after updating.
+
 ### Manual installation
 
-If you prefer to skip npx, run these commands in a Unix shell at your project root. Copy the entire skill folder using the pair of commands for your client, then start a new session as above.
+To install without npx, clone the repository at your project root. In a Unix shell, use the two commands for your client. Check for an existing copy first.
 
 ~~~sh
 git clone --depth 1 https://github.com/axioth-ontology/axioth-skills.git
@@ -82,9 +85,9 @@ cp -R axioth-skills/skills/cq-elicitation .agents/skills/
 
 ## Quick start
 
-The agent can draft questions and queries without Python. The structured build and review checks require Python 3.10+ and PyYAML 6. To reproduce the example without an agent, start at your project root and choose the skill directory you installed.
+Drafting CQs and SPARQL requires no Python. To check the bundled example without an agent, use Python 3.10+ and PyYAML 6. Start at your project root.
 
-~~~
+~~~sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install 'PyYAML>=6,<7'
@@ -96,13 +99,13 @@ python scripts/build.py examples/music --review --check
 python scripts/test_review.py
 ~~~
 
-Both checks exit silently on success. Omit `--check` to regenerate CQ Markdown, questions.json and queries/manifest.json from cqs/*.yaml and queries/*.rq. For new work, copy [the templates](skills/cq-elicitation/assets/templates) into a separate directory, placing each question and same-ID query in those two subdirectories.
+Both checks exit silently on success. Omit `--check` to regenerate CQ Markdown, `questions.json` and `queries/manifest.json`. For new work, copy [the templates](skills/cq-elicitation/assets/templates) into a separate directory. Pair each `cqs/CQ-01.yaml` with a matching `queries/CQ-01.rq`.
 
 ## RDF tests
 
 Use Node.js 24 and pnpm 10.33.0 for the optional integration test. From the skill directory, install the tested public engine revision in a temporary directory.
 
-~~~
+~~~sh
 engine=$(mktemp -d)
 git clone https://github.com/axioth-ontology/axioth-engine.git "$engine"
 git -C "$engine" checkout 5e314dc2f8ed92fc1033ea8ea7b6b28f35bb911f
@@ -134,11 +137,13 @@ The [synthetic brief](skills/cq-elicitation/examples/music/brief.md) covers five
 | [CQ-02 · Derived](skills/cq-elicitation/examples/music/cqs/CQ-02.yaml) | Which daily or monthly records should the reviewer request? | The reviewer needs specific keys to request a correction. |
 | [CQ-03 · Hypothesis](skills/cq-elicitation/examples/music/cqs/CQ-03.yaml) | For tracks with a stated fee, what would remain after deducting it from the monthly amount? | The payments officer can quantify the risk of a second deduction. |
 
-**Separate policy from computation.** Brief §3 mentions a fee. For rule R-01, the expert question is “Does the KRW 100 statement for A already reflect the KRW 10 fee?” The [CQ-03 query](skills/cq-elicitation/examples/music/queries/CQ-03.rq) calculates 100 − 10 = 90. If the fee was already deducted, the amount stays at 100. The graph has no field for prior deductions, so the payments officer must confirm the interpretation.
+**Separate policy from computation (R-01, brief §3).** The payments officer asks “Does the KRW 100 statement for A already reflect the KRW 10 fee?” The [CQ-03 query](skills/cq-elicitation/examples/music/queries/CQ-03.rq) calculates 100 − 10 = 90. If the fee was already deducted, the amount stays at 100. The graph has no field for prior deductions.
 
-**Check which period the question covers.** Rule R-02 asks whether January means the month of usage or payment. A earned KRW 40 on January 1 and KRW 60 on January 2. The second payment moves to February. Grouping by usage gives January a total of 100. Grouping by payment gives 40 if only that payment moves. The fixture represents one usage month and lacks a payment date. The second result is a counterfactual from brief §4. Testing it would require payment dates and an expected schedule built on the same basis.
+**Check the reporting period (R-02, brief §4).** A earned KRW 40 and 60 on January 1 and 2. Paying the second amount in February leaves January at 100 by usage or 40 by payment. The fixture covers one usage month. Testing the payment alternative requires payment dates and a corresponding submission schedule.
 
-**Turn an apparent match into a testable exception.** Track C has a daily total of 80 and a statement of 80. Brief §2 also requires every scheduled day to have a submission. The [CQ-01 query](skills/cq-elicitation/examples/music/queries/CQ-01.rq) starts from `m:due`, reads `m:amount` optionally and compares the number of scheduled days with the number of amounts received. It returns the statement, observed total, monthly amount and status. The [CQ-02 query](skills/cq-elicitation/examples/music/queries/CQ-02.rq) then identifies the missing records.
+**Test an apparent match (brief §2).** Track C’s totals agree, but the reviewer also needs a submission for every scheduled day.
+
+The [CQ-01 query](skills/cq-elicitation/examples/music/queries/CQ-01.rq) starts from `m:due`, reads `m:amount` optionally and compares the number of scheduled days with the number of amounts received. It returns the statement, observed total, monthly amount and status. The [CQ-02 query](skills/cq-elicitation/examples/music/queries/CQ-02.rq) then identifies the missing records.
 
 | Evidence for C | CQ-01 result | CQ-02 action for C |
 | --- | --- | --- |
