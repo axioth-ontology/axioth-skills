@@ -1,6 +1,7 @@
-# 합성 정산 요구서 v1
-1. 정산 담당자는 음원별 일별 총액 합계와 월 명세 총액을 대조하고 싶다. 월별로 일매출 합계가 명세와 같은가?
-2. 검수자는 제출 예정일 전체와 월 명세가 있어야 차액을 판정한다. 미제출과 0원 제출은 다르다.
-3. 지급 메모는 수수료 차감을 언급하지만 명세에 이미 반영됐는지는 불명확하다.
-4. 영업표는 이용월을, 지급표는 지급월을 쓴다. A의 1월 2일분 60원은 2월에 지급한다.
-5. 실습 범위는 2026년 1월 1일과 2일 두 영업일, 음원 A~E, 원화이다. 음원·일별 제출은 최대 한 건이고 월 명세도 음원당 최대 한 건이다.
+# Synthetic settlement brief v1
+
+1. The settlement analyst wants to reconcile each track’s daily gross amounts with its monthly statement. Does the sum of daily sales match the statement for each month?
+2. The reviewer needs a submission for every scheduled day and a monthly statement before assessing a discrepancy. A submitted zero and a missing submission have different meanings.
+3. A payment memo mentions a fee deduction. It is unclear whether the statement already reflects it.
+4. Sales reports use the month of usage. Payment reports use the month of payment. Track A earned KRW 60 on January 2, payable in February.
+5. The exercise covers tracks A through E on two business days, January 1 and 2, 2026. Amounts are in Korean won (KRW). Each track has at most one submission per day and one statement per month.

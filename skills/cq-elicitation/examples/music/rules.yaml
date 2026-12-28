@@ -1,34 +1,34 @@
 - id: R-01
   origin: hypothesis
-  sources: [brief.md §3, data.ttl §A]
-  decision: 지급 후보 금액
-  condition: 수수료가 있는 명세
-  consequence: 미반영 금액에서만 차감하는 가설
-  time: 지급 전
-  precedence: 명세와 지급 메모 우선순위 미확정
-  exception: 기차감
-  authority: 지급 담당자 확인 필요
+  sources: [brief.md §3, data.ttl line 2]
+  decision: Determine a candidate payment
+  condition: The statement has a fee
+  consequence: Deduct the fee only if it has not already been applied
+  time: Before payment
+  precedence: Priority between the statement and payment memo is unresolved
+  exception: Fee already deducted
+  authority: Payments officer to confirm
   status: open
-  boundary: {fixed: 명세 100 및 수수료 10, changed: 기차감 여부, before: 미반영이면 90, after: 반영이면 100}
-  alternatives: [총액으로 보고 90, 순액으로 보고 100]
-  impact: 이중 차감 10
+  boundary: {fixed: Statement of 100 and fee of 10, changed: Whether the fee was deducted, before: Pay 90 if gross, after: Pay 100 if net}
+  alternatives: [Treat as gross and pay 90, Treat as net and pay 100]
+  impact: Possible double deduction of KRW 10
   priority: P0
   cqs: [CQ-01, CQ-03]
-  expert_question: A 명세 100은 수수료 10을 이미 차감한 값인가?
+  expert_question: Does the KRW 100 statement for A already reflect the KRW 10 fee?
 - id: R-02
   origin: derived
   sources: [brief.md §2, brief.md §4]
-  decision: 비교 대상과 미제출 판단
-  condition: 이용과 지급의 월이 다름
-  consequence: 귀속 기준에 따라 예정일도 다시 구성
-  time: 1월 마감
-  precedence: 영업표와 지급표 사이 미확정
-  exception: 예정일 누락 시 차액 판단 보류
-  authority: 정산 담당자 확인 필요
+  decision: Determine which submissions belong in the comparison and which are missing
+  condition: Usage and payment fall in different months
+  consequence: Rebuild the expected submission schedule using the chosen month
+  time: January close
+  precedence: Priority between sales and payment reports is unresolved
+  exception: Defer judgment when a scheduled submission is missing
+  authority: Settlement analyst to confirm
   status: open
-  boundary: {fixed: 이용일과 금액 고정 및 지급월 기준, changed: 60의 지급일을 다음 달로 변경, before: 100 일치, after: 40 불일치}
-  alternatives: [이용월 100, 지급월 40]
-  impact: 차액 60
+  boundary: {fixed: Usage dates and amounts under payment-month accounting, changed: Move payment of 60 to February, before: 100 matches, after: 40 falls short}
+  alternatives: [Usage month gives 100, Payment month gives 40]
+  impact: Difference of KRW 60
   priority: P0
   cqs: [CQ-01, CQ-02]
-  expert_question: 1월 모집단은 이용월과 지급월 중 어느 기준인가?
+  expert_question: Should the January comparison use the month of usage or the month of payment?

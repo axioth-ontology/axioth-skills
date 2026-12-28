@@ -1,11 +1,11 @@
-# 합성 정산 범위 점검
+# Coverage of the synthetic settlement case
 
-brief.md §1의 두 표현은 동일한 음원월·총액·조치이므로 CQ-01에 합쳤다. 검수자의 CQ-02는 C02와 D라는 재요청 키를 반환하므로 별도로 유지한다. 지급 담당자의 CQ-03은 §3에서 확인되지 않은 조건부 계산이다. 실제 지급은 제외한다.
+CQ-01 combines the two formulations in brief.md §1 because they share a track, month, gross amount and action. CQ-02 separately identifies the keys C02 and D so a reviewer can request missing submissions. CQ-03 models a conditional deduction that §3 leaves unresolved. Actual payment is outside scope.
 
-|대상|데이터 가용성|모델 표현과 조치|
-|---|---|---|
-|CQ-01|B의 일별 50+50과 월 90은 불일치, E의 0+0은 일치|Statement는 단일 이용월의 음원별 예정 레코드이다. 실제 다월 비교에는 음원 식별자, 귀속일, 지급일과 월 키가 필요하다.|
-|CQ-02|C의 관측 합계 80은 월 80과 같아도 C02 미제출, D는 월액 미제출|due로 예정일을 열거한다. 예정 키 자체가 빠지면 탐지하지 못하므로 독립 제출 달력과 대조해야 한다.|
-|CQ-03|A 이외 수수료 미상|fee만으로 기차감 여부를 추론할 수 없다. 적용 기준과 유효 기간을 추가한다.|
+| Question | Observations | Model coverage and next step |
+| --- | --- | --- |
+| CQ-01 | B has 50 + 50 daily against 90 monthly. E has 0 + 0 and matches. | Each Statement represents one expected track record for a single usage month. Multiple months require track IDs, usage dates, payment dates and month keys. |
+| CQ-02 | C totals 80 against 80 but lacks C02. D lacks a monthly amount. | The due relation enumerates expected days. Compare it with an independent calendar to catch missing schedule entries. |
+| CQ-03 | Only A has a known fee. | A fee alone cannot establish whether it was deducted. Add the applicable rule and effective dates. |
 
-추론은 명시 경로와 합계·개수 계산에 한정한다. §4의 시점 충돌과 §3의 불확실성은 전문가 검토로 넘긴다. 금액은 단일 정수라는 전제가 있다. 동일 금액을 DISTINCT로 합치면 B가 50으로 왜곡된다. 복수 제출·정정은 버전 선택 규칙과 일별 유일성 검증 후 확장한다. 모든 결과는 합성 스냅샷 기준이다.
+Inference uses explicit relationships, sums and counts. Refer the timing conflict in §4 and the fee uncertainty in §3 to experts. Each amount is a single integer. Summing distinct amounts would collapse B’s equal submissions to 50. Before handling revisions or multiple submissions, establish version selection rules and verify daily uniqueness. All results apply only to the synthetic snapshot.

@@ -1,8 +1,8 @@
 [
   {
     "id": "CQ-01",
-    "title": "월 대조",
-    "question": "음원별 일별 총액 합계와 월 명세가 같은가?",
+    "title": "Monthly reconciliation",
+    "question": "For each track, does the sum of daily gross amounts match the monthly statement?",
     "expected": {
       "var": "result",
       "values": [
@@ -18,8 +18,8 @@
   },
   {
     "id": "CQ-02",
-    "title": "결측 위치",
-    "question": "재요청할 일자 또는 월 명세 키는 무엇인가?",
+    "title": "Missing submissions",
+    "question": "Which daily or monthly records should the reviewer request?",
     "expected": {
       "var": "result",
       "values": [
@@ -32,8 +32,8 @@
   },
   {
     "id": "CQ-03",
-    "title": "추가 차감 가설",
-    "question": "수수료가 명시된 음원에서 월 명세액에 추가 차감을 적용하면 얼마인가?",
+    "title": "Additional fee deduction",
+    "question": "For tracks with a stated fee, what would remain after deducting it from the monthly amount?",
     "expected": {
       "var": "net",
       "values": [

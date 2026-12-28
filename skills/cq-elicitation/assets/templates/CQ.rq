@@ -1,4 +1,4 @@
-# 대상별 관측 건수는 얼마인가?
+# How many distinct events were observed for each subject?
 PREFIX draft: <https://example.org/draft/>
 SELECT ?subject (COUNT(DISTINCT ?event) AS ?count)
 WHERE { ?event draft:subject ?subject }

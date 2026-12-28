@@ -1,9 +1,13 @@
-# 답을 바꾸는 조건
+# Open questions that change the answer
 
-## P0 · 차감 기준 · 지급 담당자 · CQ-01, CQ-03
+## P0 · Fee treatment · Payments officer · R-01 · CQ-01 and CQ-03
 
-brief.md §1, §3과 data.ttl 2행. A의 월액 100원이 수수료 10원을 반영한 금액인가? 반영했다면 추가 차감 없이 100원이고, 총액이면 지급 후보는 90원이다. 전자라면 일별 총액과 직접 대조할 수도 없다. 현재 CQ-01은 총액 기준이며 CQ-03은 추가 차감 시뮬레이션이다. 지급 판단은 보류한다.
+Does A’s monthly amount of KRW 100 already reflect the KRW 10 fee? If so, the amount stays at 100 and cannot be compared directly with daily gross sales. If it is gross, the candidate payment is 90. CQ-01 provisionally assumes gross amounts. CQ-03 simulates a further deduction. Defer the payment decision pending confirmation.
 
-## P0 · 귀속월 · 정산 담당자 · CQ-01, CQ-02
+See brief.md §§1 and 3 and data.ttl line 2.
 
-brief.md §4. 1월 비교 모집단은 이용월과 지급월 중 어느 기준인가? 다른 이동이 없고 예정일도 같은 기준으로 재구성할 때 A의 1월 합계는 이용월이면 100원으로 일치하고 지급월이면 40원으로 60원 부족하다. 현 예제는 이용월로 고정했다.
+## P0 · Reporting month · Settlement analyst · R-02 · CQ-01 and CQ-02
+
+Should January include transactions by usage month or payment month? Assume no other payments move and rebuild the expected schedule on the same basis. A totals KRW 100 by usage month and matches. By payment month it totals KRW 40, a shortfall of 60. The fixture uses the usage month.
+
+See brief.md §4.

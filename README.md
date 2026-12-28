@@ -27,7 +27,7 @@ Identify decisions and competing rules before inspecting the RDF.
 Write English questions, expert review and local SPARQL to a new output directory.
 ~~~
 
-For Claude Code, use `/cq-elicitation` followed by the same request. The instructions and worked example include Korean. Ask for output in your preferred language. Keep private inputs and generated work outside public repositories.
+For Claude Code, use `/cq-elicitation` followed by the same request. The skill writes in English by default. You can request another language. Keep private inputs and generated work outside public repositories.
 
 ## Quick start
 

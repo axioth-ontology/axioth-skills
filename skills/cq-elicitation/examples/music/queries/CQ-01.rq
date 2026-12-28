@@ -1,4 +1,4 @@
-# 일별 총액 합계와 월 명세가 같은가?
+# Does the sum of daily gross amounts match the monthly statement?
 PREFIX m: <https://example.org/music/>
 SELECT ?s ?total ?monthly ?status (CONCAT(STRAFTER(STR(?s), "music/"), "|", ?status) AS ?result)
 WHERE {

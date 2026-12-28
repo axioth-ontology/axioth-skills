@@ -1,4 +1,4 @@
-# 명세에서 수수료를 한 번 더 빼면 얼마인가?
+# What amount would remain after a further fee deduction?
 PREFIX m: <https://example.org/music/>
 SELECT ?s (?monthly - ?fee AS ?net)
 WHERE { ?s a m:Statement ; m:monthly ?monthly ; m:fee ?fee }

@@ -17,11 +17,11 @@ syntax: unchecked
 execution: not_run
 verification: unverified
 # expected: {var: result, values: ["A|10"]}
-# scripts/build.py --review에서 검사하는 업무 검토 항목
+# Decision fields checked by scripts/build.py --review
 purpose: decision
 action: null
 exception: null
 support: unknown
 target: null
 evidence: []
-# metric이면 parent에 보조할 decision ID를 쓴다.
+# For a metric, set parent to the ID of the decision it supports.

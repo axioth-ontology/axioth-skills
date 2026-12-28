@@ -1,8 +1,8 @@
-purpose: 월 정산 승인 전 차액과 미제출을 분리한다
+purpose: Distinguish discrepancies from missing submissions before monthly approval
 scenarios:
-  - {role: 정산 담당자, event: 월 마감, decision: 합계 대조, action: 차액 조사}
-  - {role: 검수자, event: 자료 수신, decision: 비교 가능 여부, action: 재제출 요청}
-  - {role: 지급 담당자, event: 승인 전, decision: 차감 적용, action: 지급액 검토}
-boundary: 2026-01 두 영업일 A~E 음원별 KRW 정수, 이용월 잠정
-excluded: [환산, 소급 정정, 실제 지급]
+  - {role: Settlement analyst, event: Monthly close, decision: Compare totals, action: Investigate discrepancies}
+  - {role: Reviewer, event: Receipt of records, decision: Assess completeness, action: Request missing records}
+  - {role: Payments officer, event: Preapproval review, decision: Assess fee treatment, action: Check the proposed payment}
+boundary: Two business days in January 2026 for tracks A through E in whole KRW, provisionally grouped by usage month
+excluded: [Currency conversion, Retroactive corrections, Actual payments]
 sources: [brief.md v1, data.ttl synthetic v1]

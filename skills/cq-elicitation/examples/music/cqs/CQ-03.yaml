@@ -1,26 +1,35 @@
 id: CQ-03
-title: 추가 차감 가설
-question: 수수료가 명시된 음원에서 월 명세액에 추가 차감을 적용하면 얼마인가?
-role: 지급 담당자
-scenario: 승인 전 차감 검토
+title: Additional fee deduction
+question: For tracks with a stated fee, what would remain after deducting it from the monthly amount?
+role: Payments officer
+scenario: Review deductions before approval
 origin: hypothesis
-sources: [brief.md §3, data.ttl 2행]
-reason: 이중 차감 위험을 금액으로 보여준다.
-assumptions: [명세가 차감 전이라는 미확인 가정 §3]
-answer: 수수료가 있는 음원별 가상 순액 KRW
-concepts: [Statement]
-relations: [monthly, fee]
-data: 합성 A만 수수료 제공
-model: 산술 가능, 기차감 여부 없음
-expected: {var: net, values: ["90"]}
+sources:
+- brief.md §3
+- data.ttl line 2
+reason: Quantify the risk of deducting the fee twice.
+assumptions:
+- The monthly amount is gross, an unconfirmed assumption under §3
+answer: Hypothetical net amount in KRW for each track with a known fee.
+concepts:
+- Statement
+relations:
+- monthly
+- fee
+data: Only A has a stated fee in the fixture.
+model: The model supports subtraction but lacks a flag for prior deductions.
+expected:
+  var: net
+  values:
+  - '90'
 mapping: draft
 syntax: valid
 execution: fixture
 verification: passed
-action: 기차감 확인
+action: Check whether the fee has already been deducted
 evidence:
 - net
-exception: 기차감 시 이중 차감
+exception: A further deduction would double-charge a fee already applied
 purpose: decision
 support: partial
 target: s

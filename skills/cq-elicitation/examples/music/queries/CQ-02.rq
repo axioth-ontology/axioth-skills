@@ -1,4 +1,4 @@
-# 어떤 일자 또는 월 명세가 누락됐는가?
+# Which daily or monthly submissions are missing?
 PREFIX m: <https://example.org/music/>
 SELECT ?reason (STRAFTER(STR(?item), "music/") AS ?result) WHERE {
   { ?s a m:Statement ; m:due ?item . FILTER NOT EXISTS { ?item m:amount ?value } BIND("day" AS ?reason) }
