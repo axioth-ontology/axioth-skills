@@ -12,7 +12,7 @@ From your project root, run the following command with Git, network access and N
 npx skills add axioth-ontology/axioth-skills
 ~~~
 
-The installer can detect your agent. To select a client explicitly, use one of these project installs instead.
+In the installer, **Universal** includes **Codex** (`.agents/skills`). For Claude Code, select **Claude Code**. To select a client explicitly, use one of these project installs instead.
 
 ~~~sh
 # Claude Code
@@ -69,7 +69,7 @@ Save any local edits before updating. For a [manual installation](#manual-instal
 
 ### Manual installation
 
-To install without npx, clone the repository at your project root. In a Unix shell, use the two commands for your client. Check for an existing copy first.
+To install without npx, clone the repository at your project root. In a Unix shell, use the two commands for your client. Check for an existing copy first. Copy the entire `cq-elicitation` directory so that `SKILL.md` stays together with its references, scripts, templates and examples.
 
 ~~~sh
 git clone --depth 1 https://github.com/axioth-ontology/axioth-skills.git
