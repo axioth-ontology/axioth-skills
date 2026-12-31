@@ -1,6 +1,6 @@
 # Axioth files and verification
 
-This guide follows axioth-engine revision `5e314dc`, specifically `packages/axioth/src/cq/load.mjs` and `packages/core/src/cq/{analyze,verdict,run}.mjs`. Install the entire directory containing `SKILL.md` for Codex or Claude Code. Run the commands below from that directory.
+This guide follows axioth-engine revision `5e314dc`, specifically `packages/axioth/src/cq/load.mjs` and `packages/core/src/cq/{analyze,verdict,run}.mjs`. Run the commands below from the skill directory containing `SKILL.md`.
 
 ## Organize the project
 
